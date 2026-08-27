@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hueder & Ludimila</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Italiana&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+
+  background:
+    radial-gradient(circle at top, #f7f1e6 0%, #e7dfd1 100%);
+
+  font-family:"Cormorant Garamond", serif;
+  color:#17382c;
+}
+
+/* PORTADA */
+
+.page{
+  width:100%;
+  max-width:540px;
+  min-height:900px;
+
+  background:
+    radial-gradient(circle at 20% 8%,
+    rgba(255,255,255,.9), transparent 27%),
+
+    linear-gradient(
+    145deg,
+    #fffdf7 0%,
+    #faf4e9 55%,
+    #f5eddf 100%
+    );
+
+  position:relative;
+  overflow:hidden;
+
+  border:1px solid #b99148;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.18),
+    0 4px 12px rgba(0,0,0,.08);
+
+  color:#17382c;
+}
+
+/* MOLDURA */
+
+.page::before{
+  content:"";
+  position:absolute;
+  inset:11px;
+
+  border:1px solid rgba(176,132,50,.45);
+
+  pointer-events:none;
+}
+
+/* DETALHES DECORATIVOS */
+
+.canto{
+  position:absolute;
+  width:110px;
+  height:110px;
+  pointer-events:none;
+}
+
+.canto-topo{
+  top:22px;
+  right:22px;
+
+  border-top:1px solid rgba(177,133,49,.6);
+  border-right:1px solid rgba(177,133,49,.6);
+}
+
+.canto-baixo{
+  bottom:22px;
+  left:22px;
+
+  border-bottom:1px solid rgba(177,133,49,.6);
+  border-left:1px solid rgba(177,133,49,.6);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+  position:relative;
+  z-index:2;
+
+  padding:70px 34px 55px;
+
+  text-align:center;
+}
+
+/* MONOGRAMA */
+
+.monograma{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  color:#a97b28;
+
+  margin-top:15px;
+}
+
+.monograma .h,
+.monograma .l{
+  font-family:"Italiana", serif;
+
+  font-size:82px;
+  font-weight:400;
+
+  line-height:1;
+}
+
+.monograma .barra{
+  display:block;
+
+  width:1px;
+  height:70px;
+
+  background:#c19a50;
+
+  margin:0 25px;
+
+  font-size:0;
+}
+
+/* NOMES */
+
+.nomes{
+  margin-top:20px;
+
+  font-size:18px;
+  font-weight:500;
+
+  letter-spacing:7px;
+
+  text-transform:uppercase;
+
+  color:#1c3b30;
+}
+
+/* DIVISOR */
+
+.divisor{
+  width:120px;
+  height:1px;
+
+  background:#b88c3a;
+
+  margin:35px auto;
+
+  position:relative;
+}
+
+.divisor::after{
+  content:"◆";
+
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  padding:0 13px;
+
+  background:#fbf5e9;
+
+  color:#b88c3a;
+
+  font-size:8px;
+}
+
+/* FRASES */
+
+.frase-pequena{
+  font-size:13px;
+  font-weight:500;
+
+  letter-spacing:6px;
+
+  text-transform:uppercase;
+
+  color:#375146;
+}
+
+.frase-principal{
+  font-family:"Parisienne", cursive;
+
+  font-size:51px;
+  font-weight:400;
+
+  line-height:1.15;
+
+  color:#aa7b29;
+
+  margin:8px 0 4px;
+}
+
+.frase-final{
+  font-size:14px;
+  font-weight:500;
+
+  letter-spacing:6px;
+
+  text-transform:uppercase;
+
+  color:#375146;
+}
+
+/* CONTAGEM */
+
+.contagem-area{
+  margin-top:52px;
+}
+
+.contagem-titulo{
+  font-size:12px;
+  font-weight:600;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  color:#896a34;
+
+  margin-bottom:20px;
+}
+
+.contagem{
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  border-top:1px solid rgba(181,137,54,.55);
+  border-bottom:1px solid rgba(181,137,54,.55);
+}
+
+.tempo{
+  padding:22px 5px;
+
+  position:relative;
+}
+
+.tempo:not(:last-child)::after{
+  content:"";
+
+  position:absolute;
+
+  right:0;
+  top:24%;
+  bottom:24%;
+
+  width:1px;
+
+  background:rgba(181,137,54,.4);
+}
+
+.numero{
+  display:block;
+
+  font-family:"Italiana", serif;
+
+  font-size:37px;
+
+  color:#9f7427;
+
+  margin-bottom:8px;
+}
+
+.legenda{
+  display:block;
+
+  font-size:9px;
+  font-weight:600;
+
+  letter-spacing:2px;
+
+  text-transform:uppercase;
+
+  color:#52645c;
+}
+
+/* ESCOLHA DO CONVITE */
+
+.idioma-area{
+  margin-top:45px;
+}
+
+.idioma-titulo{
+  font-size:12px;
+  font-weight:600;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  color:#896a34;
+
+  margin-bottom:20px;
+}
+
+/* BOTÕES */
+
+.botoes{
+  display:flex;
+
+  gap:14px;
+
+  max-width:410px;
+
+  margin:auto;
+}
+
+.botao{
+  flex:1;
+
+  position:relative;
+
+  padding:18px 8px;
+
+  background:#17382c;
+
+  color:#fffaf0;
+
+  border:1px solid #bd9346;
+
+  text-decoration:none;
+
+  font-size:14px;
+  font-weight:600;
+
+  letter-spacing:2.5px;
+
+  text-transform:uppercase;
+
+  box-shadow:
+    0 8px 20px rgba(23,56,44,.15);
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.botao::before{
+  content:"";
+
+  position:absolute;
+
+  inset:4px;
+
+  border:1px solid rgba(210,177,109,.25);
+
+  pointer-events:none;
+}
+
+.botao:active{
+  transform:scale(.97);
+  background:#22483a;
+}
+
+/* FINAL */
+
+.assinatura{
+  margin-top:50px;
+
+  font-family:"Parisienne", cursive;
+
+  font-size:30px;
+
+  color:#aa7b29;
+}
+
+.frase-rodape{
+  margin-top:8px;
+
+  font-size:11px;
+  font-weight:500;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  color:#53645c;
+}
+
+/* ORNAMENTO FINAL */
+
+.ornamento{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:12px;
+
+  margin-top:28px;
+
+  color:#b5893b;
+}
+
+.ornamento::before,
+.ornamento::after{
+  content:"";
+
+  width:45px;
+  height:1px;
+
+  background:#c19a50;
+}
+
+.ornamento span{
+  font-size:13px;
+}
+
+/* CELULAR */
+
+@media(max-width:450px){
+
+  body{
+    padding:10px;
+  }
+
+  .conteudo{
+    padding:
+      58px 21px
+      45px;
+  }
+
+  .monograma .h,
+  .monograma .l{
+    font-size:68px;
+  }
+
+  .monograma .barra{
+    height:58px;
+    margin:0 20px;
+  }
+
+  .nomes{
+    font-size:15px;
+    letter-spacing:5px;
+  }
+
+  .frase-principal{
+    font-size:43px;
+  }
+
+  .numero{
+    font-size:29px;
+  }
+
+  .tempo{
+    padding:19px 3px;
+  }
+
+  .legenda{
+    font-size:7px;
+    letter-spacing:1px;
+  }
+
+  .botoes{
+    gap:9px;
+  }
+
+  .botao{
+    padding:17px 5px;
+
+    font-size:12px;
+
+    letter-spacing:1.5px;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+  <div class="canto canto-topo"></div>
+  <div class="canto canto-baixo"></div>
+
+  <div class="conteudo">
+
+    <!-- MONOGRAMA -->
+
+    <div class="monograma">
+
+      <span class="h">H</span>
+
+      <span class="barra"></span>
+
+      <span class="l">L</span>
+
+    </div>
+
+
+    <!-- NOMES -->
+
+    <div class="nomes">
+      Hueder & Ludimila
+    </div>
+
+
+    <div class="divisor"></div>
+
+
+    <!-- FRASE -->
+
+    <div class="frase-pequena">
+      O nosso
+    </div>
+
+    <div class="frase-principal">
+      melhor capítulo
+    </div>
+
+    <div class="frase-final">
+      está por vir
+    </div>
+
+
+    <!-- CONTAGEM -->
+
+    <div class="contagem-area">
+
+      <div class="contagem-titulo">
+        Contagem regressiva
+      </div>
+
+      <div class="contagem">
+
+        <div class="tempo">
+
+          <span
+          class="numero"
+          id="dias">
+          000
+          </span>
+
+          <span class="legenda">
+          Dias
+          </span>
+
+        </div>
+
+
+        <div class="tempo">
+
+          <span
+          class="numero"
+          id="horas">
+          00
+          </span>
+
+          <span class="legenda">
+          Horas
+          </span>
+
+        </div>
+
+
+        <div class="tempo">
+
+          <span
+          class="numero"
+          id="minutos">
+          00
+          </span>
+
+          <span class="legenda">
+          Minutos
+          </span>
+
+        </div>
+
+
+        <div class="tempo">
+
+          <span
+          class="numero"
+          id="segundos">
+          00
+          </span>
+
+          <span class="legenda">
+          Segundos
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- IDIOMAS -->
+
+    <div class="idioma-area">
+
+      <div class="idioma-titulo">
+        Abra seu convite
+      </div>
+
+
+      <div class="botoes">
+
+        <a
+        class="botao"
+        href="./convite-pt.pdf">
+
+        Português
+
+        </a>
+
+
+        <a
+        class="botao"
+        href="./convite-es.pdf">
+
+        Español
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- ASSINATURA -->
+
+    <div class="assinatura">
+      Hueder & Ludimila
+    </div>
+
+    <div class="frase-rodape">
+      Um dia para sempre
+    </div>
+
+    <div class="ornamento">
+      <span>◆</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* DATA DO CASAMENTO */
+
+const casamento =
+new Date(
+"2026-11-28T17:00:00-03:00"
+).getTime();
+
+
+function atualizarContagem(){
+
+  const agora =
+  new Date().getTime();
+
+  const distancia =
+  casamento - agora;
+
+
+  /* QUANDO CHEGAR O DIA */
+
+  if(distancia <= 0){
+
+    document.querySelector(
+    ".contagem"
+    ).innerHTML =
+
+    "<div style='grid-column:1/5;padding:28px;color:#9f7427;font-family:Parisienne,cursive;font-size:30px;'>Chegou o nosso grande dia</div>";
+
+    return;
+  }
+
+
+  /* CÁLCULOS */
+
+  const dias =
+  Math.floor(
+  distancia /
+  (1000*60*60*24)
+  );
+
+
+  const horas =
+  Math.floor(
+  (distancia %
+  (1000*60*60*24))
+  /
+  (1000*60*60)
+  );
+
+
+  const minutos =
+  Math.floor(
+  (distancia %
+  (1000*60*60))
+  /
+  (1000*60)
+  );
+
+
+  const segundos =
+  Math.floor(
+  (distancia %
+  (1000*60))
+  /
+  1000
+  );
+
+
+  /* MOSTRAR */
+
+  document.getElementById(
+  "dias"
+  ).innerText =
+  String(dias).padStart(3,"0");
+
+
+  document.getElementById(
+  "horas"
+  ).innerText =
+  String(horas).padStart(2,"0");
+
+
+  document.getElementById(
+  "minutos"
+  ).innerText =
+  String(minutos).padStart(2,"0");
+
+
+  document.getElementById(
+  "segundos"
+  ).innerText =
+  String(segundos).padStart(2,"0");
+
+}
+
+
+/* INICIAR */
+
+atualizarContagem();
+
+setInterval(
+atualizarContagem,
+1000
+);
+
+</script>
+
+</body>
+</html>
